@@ -1,0 +1,88 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Gift For uh Dear !! ❤️</title>
+
+    <link rel="stylesheet" href="NaniStyles.css">
+</head>
+
+<body>
+
+    <section class="gift-page">
+
+        <p class="small-title">MADE WITH LOTS OF LOVE</p>
+
+        <h1>A Little Gift For uhh ❤️</h1>
+
+        <p class="message">
+            There is something special inside this box...
+        </p>
+
+        <!-- CLICKABLE GIFT -->
+        <button class="gift-box" id="giftButton"
+                type="button" aria-label="Open the gift" aria-controls="photoSurprise"
+                aria-expanded="false" onclick="revealPhoto()">
+
+            <span>🎁</span>
+
+        </button>
+
+        <p class="gift-hint" id="giftHint" aria-live="polite">
+            Tap the gift to open your surprise ✨
+        </p>
+        <br />
+        <br />
+        <!-- HIDDEN PHOTO -->
+        <div class="photo-surprise" id="photoSurprise">
+
+            <h2>Here is something special, which never fades. Hope this may continue to bring you joy until someone says "Damn they are still Together".!! 🥹❤️</h2>
+
+            <img src="image9.jpg"
+                 alt="Besties Forever photo collage">
+
+            <p>
+                Some memories deserve to stay forever. ❤️
+            </p>
+
+            <p class="love-text">
+                You are always special. Remember I'm here!! ✨
+            </p>
+
+        </div>
+        <button class="waiting-button"
+                onclick="window.location.href='letter.html'">
+            Waiting for uh ❤️
+        </button>
+    </section>
+
+    <script>
+
+        function revealPhoto() {
+            const photo = document.getElementById("photoSurprise");
+            const gift = document.getElementById("giftButton");
+            const hint = document.getElementById("giftHint");
+
+            if (photo.classList.contains("show")) {
+                return;
+            }
+
+            gift.setAttribute("aria-expanded", "true");
+            gift.classList.add("gift-opening");
+            photo.classList.add("show");
+            hint.textContent = "A little memory, just for you ❤️";
+            hint.classList.add("memory-hint");
+            gift.addEventListener("animationend", () => {
+                gift.hidden = true;
+            }, { once: true });
+        }
+
+    </script>
+
+</body>
+</html>

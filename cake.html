@@ -1,0 +1,136 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happiest Birthday Nanii! 🎂</title>
+
+    <link rel="stylesheet" href="NaniStyles.css">
+</head>
+
+<body>
+
+    <section class="birthday-page">
+
+        <p class="small-title">
+            TODAY IS ALL ABOUT YOU - NOT ONLY TODAY, BUT EVERYDAY ❤️
+        </p>
+
+        <h1>Love to cl Bey !! 😂❤️</h1>
+
+        <p class="cake-message">
+            A little celebration for someone truly special whom I love genuine, and a wish for a year filled with love, laughter, and all the happiness in the world.
+        </p>
+
+        <!-- BIRTHDAY CAKE -->
+        <div class="birthday-cake">
+
+            <div class="candles">
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+            </div>
+
+            <div class="cake-top"></div>
+            <div class="cake-middle"></div>
+            <div class="cake-bottom"></div>
+
+            <div class="plate"></div>
+
+        </div>
+        <br />
+        <h2 class="wish-heading">
+            Make a Wish! ✨
+        </h2>
+        <br />
+        <p class="cake-message">
+            Fill a little amount of spark your eyes, make a beautiful wish
+            and click the button below.
+        </p>
+        <br />
+        <button onclick="makeWish()" id="wishButton" aria-controls="birthdaySurprise">
+            Make a Wish 🕯️
+        </button>
+        <br />
+        <br />
+        <div id="birthdaySurprise">
+
+            <h2>With loads of Love !! 🎉❤️</h2>
+            <br />
+            <p>
+                May all your dreams come true,
+                Nanii!!
+            </p>
+
+            <p>
+                May this year bring you endless
+                happiness, laughter and success.
+            </p>
+<br />
+            <h2>Happiest Birthday Once Again!! 💗</h2>
+            <br />
+            <button onclick="window.location.href='surprise.html'">
+                One Last Surprise 💌
+            </button>
+            <br />
+        </div>
+
+    </section>
+
+    <script>
+function makeWish() {
+
+                    const surprise =
+                        document.getElementById("birthdaySurprise");
+
+                    const button =
+                        document.getElementById("wishButton");
+
+                    surprise.style.display = "block";
+
+                    button.style.display = "none";
+
+                    createConfetti();
+
+                }
+
+                function createConfetti() {
+
+                    const symbols = ["❤️", "✨", "💗", "🎉", "⭐"];
+
+                    for (let i = 0; i < 40; i++) {
+
+                        const item = document.createElement("span");
+
+                        item.innerHTML =
+                            symbols[Math.floor(Math.random() * symbols.length)];
+
+                        item.className = "confetti";
+
+                        item.style.left = Math.random() * 100 + "vw";
+
+                        item.style.animationDuration =
+                            (2 + Math.random() * 3) + "s";
+
+                        document.body.appendChild(item);
+
+                        setTimeout(() => {
+                            item.remove();
+                        }, 5000);
+
+                    }
+                }</script>
+
+</body>
+</html>
